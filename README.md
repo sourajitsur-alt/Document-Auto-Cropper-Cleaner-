@@ -12,7 +12,6 @@ The tool processes multiple images from an input folder, detects document bounda
 ## ✨ Features
 
 - 📷 **Automatic Document Detection:** Detects document boundaries using edge detection and contour analysis.
-- ✂️ **Auto-Cropping:** Identifies the largest four-corner contour representing the document.
 - 📐 **Perspective Correction:** Straightens tilted documents using perspective transformation.
 - 🌑 **Shadow Removal:** Reduces uneven lighting and shadows using adaptive thresholding and morphological operations.
 - 🔍 **Blur Detection:** Detects blurry images using Laplacian variance.
