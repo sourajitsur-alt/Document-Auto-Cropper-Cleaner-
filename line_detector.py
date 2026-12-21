@@ -12,26 +12,20 @@ def merge_text_lines(inverted):
     return dilated
 
 def find_text_contours(dilated):
-    counters,heirarchy=cv2.findContours(dilated.copy(),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
-    return counters
+    contours, hierarchy=cv2.findContours(dilated.copy(),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+    return contours
 
 def get_bounding_boxes(contours):
     boxes=[]
 
     for contour in contours:
-
         x,y,w,h=cv2.boundingRect(contour)
-
         area=cv2.contourArea(contour)
-
         if w<15 or h<5 or area<20:
             continue
-
         aspect_ratio=w/float(h)
-
         if aspect_ratio < 1.0:
             continue
-
         boxes.append((x,y,w,h))
 
     return boxes
