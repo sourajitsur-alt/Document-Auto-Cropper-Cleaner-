@@ -1,2 +1,20 @@
+# Input document images
+input images/
+
+# Debug images
+debug/
+
+# Extracted text lines and layouts
+debug_lines/
+
+# Processed document outputs
+output_images/
+
+# Python cache
 __pycache__/
-*.py[cod]
+*.pyc
+
+# Virtual environment
+venv/
+myenv/
+.venv/
