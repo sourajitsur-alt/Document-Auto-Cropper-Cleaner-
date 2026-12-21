@@ -33,3 +33,10 @@ def get_bounding_boxes(contours):
 def sort_boxes(boxes):
     boxes=sorted(boxes,key=lambda b: b[1])
     return boxes
+
+def draw_boxes(img, boxes):
+    debug_image=cv2.cvtColor(img,cv2.COLOR_GRAY2BGR)
+    for i,(x,y,w,h) in enumerate(boxes):
+        cv2.rectangle(debug_image,(x,y),(x+w,y+h),(0,255,0),2)
+        cv2.putText(debug_image,str(i+1),(x,max(y-5,15)),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,255,0),1)
+    return debug_image
