@@ -40,3 +40,12 @@ def draw_boxes(img, boxes):
         cv2.rectangle(debug_image,(x,y),(x+w,y+h),(0,255,0),2)
         cv2.putText(debug_image,str(i+1),(x,max(y-5,15)),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,255,0),1)
     return debug_image
+
+def detect_text_lines(img):
+    inverted=invert_image(img)
+    dilated=merge_text_lines(inverted)
+    contours=find_text_contours(dilated)
+    boxes=get_bounding_boxes(contours)
+    boxes=sort_boxes(boxes)
+
+    return boxes
