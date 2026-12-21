@@ -30,4 +30,6 @@ def get_bounding_boxes(contours):
 
     return boxes
 
-
+def sort_boxes(boxes):
+    boxes=sorted(boxes,key=lambda b: b[1])
+    return boxes
