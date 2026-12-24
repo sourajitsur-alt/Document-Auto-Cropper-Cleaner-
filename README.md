@@ -1,72 +1,59 @@
-# 📄 Document Auto-Cropper & Cleaner
-### An Image Processing Project Using Python, OpenCV & NumPy
+# Document Auto-Cropper & Cleaner
 
-## 🚀 About the Project
+An image-processing project built using **Python, OpenCV, and NumPy** that automatically detects document boundaries, corrects perspective distortion, improves document quality, detects text lines, and extracts individual text lines from document images.
 
-**Document Auto-Cropper & Cleaner** is a Python-based image processing tool that automatically detects, crops, straightens, and enhances document and receipt images captured using mobile phones.
+The project is designed to process document images captured using mobile phones, including tilted documents and images affected by shadows or uneven lighting.
 
-When documents are photographed at different angles or under poor lighting conditions, they often contain perspective distortion, shadows, noise, and blur. This project aims to solve these problems using computer vision techniques with **OpenCV and NumPy**.
+## Features
 
-The tool processes multiple images from an input folder, detects document boundaries, applies perspective transformation, improves text visibility, and saves the cleaned results.
+- **Document Detection:** Detects the document boundary from an input image.
+- **Automatic Cropping:** Identifies the document area and crops it.
+- **Perspective Transformation:** Corrects tilted documents and transforms them into a top-down view.
+- **Image Cleaning:** Applies image-processing techniques to reduce shadows and improve readability.
+- **Blur Detection:** Uses Laplacian variance to estimate image sharpness.
+- **Text Line Detection:** Detects individual text lines using morphological operations and contour detection.
+- **Line Extraction:** Extracts detected text lines and saves them as separate images.
+- **Layout Saving:** Stores extracted line information in a JSON file.
 
-## ✨ Features
+## Technologies Used
 
-- 📷 **Automatic Document Detection:** Detects document boundaries using edge detection and contour analysis.
-- 📐 **Perspective Correction:** Straightens tilted documents using perspective transformation.
-- 🌑 **Shadow Removal:** Reduces uneven lighting and shadows using adaptive thresholding and morphological operations.
-- 🔍 **Blur Detection:** Detects blurry images using Laplacian variance.
-- 🧹 **Image Enhancement:** Converts documents into clean, readable black-text-on-white-background images.
-- 📂 **Batch Processing:** Processes multiple images automatically from the input folder.
-- 🛠️ **Debug Visualization:** Saves intermediate processing steps such as edges, contours, and warped images.
-- 🖼️ **Before & After Comparison:** Generates side-by-side comparisons of original and processed images.
-- ⚠️ **Error Handling:** If document corners cannot be detected, the original image is passed forward instead of crashing.
+- Python
+- OpenCV
+- NumPy
+- JSON
 
-## 🧰 Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| OpenCV | Image processing and document detection |
-| NumPy | Array and numerical operations |
-| Matplotlib (optional) | Image visualization |
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 Document-Auto-Cropper-Cleaner/
 │
-├── input_images/
-│   └── Sample document and receipt images
+├── cropper.py
+├── cleaner.py
+├── line_detector.py
+├── extractor.py
+├── main_updated.py
+├── test_extractor.py
+│
+├── line_test_images/
+│   ├── 01_letter.png
+│   ├── 02_receipt.png
+│   └── 03_close_lines.png
 │
 ├── output_images/
-│   └── Cleaned and processed images
 │
-├── debug_steps/
-│   └── Intermediate processing results
-│
-├── cropper.py
-│   └── Document detection and perspective correction
-│
-├── cleaner.py
-│   └── Blur detection and image enhancement
-│
-├── main.py
-│   └── Batch processing and pipeline execution
+├── debug_lines/
 │
 ├── requirements.txt
-│   └── Project dependencies
-│
 ├── .gitignore
-│
 └── README.md
 ```
 
-## ⚙️ Installation & Setup
+## Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/Document-Auto-Cropper-Cleaner.git
+git clone (https://github.com/sourajitsur-alt/Document-Auto-Cropper-Cleaner-.git)
 ```
 
 ### 2. Navigate to the project directory
@@ -81,145 +68,93 @@ cd Document-Auto-Cropper-Cleaner
 python -m venv venv
 ```
 
-Activate it:
+Activate it on Windows:
 
-**Windows:**
 ```bash
 venv\Scripts\activate
-```
-
-**Linux / macOS:**
-```bash
-source venv/bin/activate
 ```
 
 ### 4. Install dependencies
 
 ```bash
+pip install opencv-python numpy
+```
+
+Alternatively, if you have a `requirements.txt` file:
+
+```bash
 pip install -r requirements.txt
 ```
 
-## ▶️ How to Run
+## How It Works
 
-1. Add 8–10 document or receipt images to the `input_images/` folder.
-2. Include images with different angles, shadows, lighting conditions, and at least one blurry image.
-3. Run the main Python script:
+The project is divided into different modules, with each module responsible for a specific image-processing task.
+
+| Module | Responsibility |
+|---|---|
+| `cropper.py` | Loads images, detects document boundaries, and corrects perspective. |
+| `cleaner.py` | Detects blur, reduces shadows, and improves document readability. |
+| `line_detector.py` | Detects text lines using image processing and contour detection. |
+| `extractor.py` | Extracts individual text lines and saves layout information in JSON format. |
+| `main_updated.py` | Integrates the different processing modules. |
+
+## Image Processing Techniques
+
+The project uses several OpenCV techniques:
+
+- Grayscale Conversion
+- Gaussian Blur
+- Adaptive Thresholding
+- Canny Edge Detection
+- Contour Detection
+- Polygon Approximation
+- Perspective Transformation
+- Morphological Operations (Dilation and Opening)
+- Laplacian Variance for Blur Detection
+
+## Running the Project
+
+To run the integrated document-processing pipeline:
 
 ```bash
-python main.py
+python main_debug.py
 ```
 
-4. Check the generated results in:
+Make sure the required input images are available in their respective input folders.
 
-- `output_images/` – Final cleaned document images.
-- `debug_steps/` – Intermediate processing images and debugging results.
+## Output
 
-## 🔬 Image Processing Workflow
+The project generates processed document images, debug images, extracted text-line images, and JSON layout information.
 
-The project follows these major image processing steps:
+Example output structure:
 
-### Step 1: Image Loading and Preprocessing
-- Load images using `cv2.imread()`.
-- Resize images for efficient processing.
-- Convert images into grayscale.
-- Apply Gaussian blur to reduce noise.
-
-### Step 2: Edge Detection and Contour Analysis
-- Apply Canny edge detection.
-- Find contours using `cv2.findContours()`.
-- Approximate contours using `cv2.approxPolyDP()`.
-- Identify the largest four-corner contour as the document boundary.
-
-### Step 3: Perspective Transformation
-- Order the detected corner points.
-- Calculate the perspective transformation matrix.
-- Apply `cv2.warpPerspective()` to obtain a straightened document.
-
-### Step 4: Blur Detection
-- Calculate the Laplacian variance:
-
-```python
-cv2.Laplacian(gray, cv2.CV_64F).var()
+```text
+output_images/
+│
+└── extractor_test/
+    ├── cropped_lines/
+    │   ├── line_1.png
+    │   ├── line_2.png
+    │   └── ...
+    │
+    └── layout.json
 ```
 
-- Flag images with a blur score below the selected threshold (initially 100).
+## Future Improvements
 
-### Step 5: Shadow Removal and Image Enhancement
-- Apply morphological operations where appropriate.
-- Use adaptive thresholding to handle uneven lighting.
-- Improve text visibility and produce a clean document image.
+- Integrate OCR to recognize extracted text.
+- Improve document detection for complex backgrounds.
+- Support batch processing of multiple documents.
+- Improve text-line detection for closely spaced lines.
+- Export extracted text into searchable PDF files.
 
-### Step 6: Save Results
-- Save the final processed images.
-- Store intermediate debugging images.
-- Generate before-and-after comparisons.
+## Author
 
-## 📊 Threshold Tuning
+**Nikunj Agarwal**:
+GitHub: [Nikunj-Agarwal28] (https://github.com/Nikunj-Agarwal28)
 
-The project uses configurable thresholds to improve performance under different image conditions.
-
-| Parameter | Initial Value | Purpose |
-|---|---:|---|
-| Blur threshold | 100 | Flags potentially blurry images |
-| Canny thresholds | Tunable | Detects document edges |
-| Contour approximation | Tunable | Identifies four document corners |
-| Adaptive threshold block size | Tunable | Handles uneven illumination |
-| Adaptive threshold constant (C) | Tunable | Controls text/background separation |
-
-**Note:** These are starting values, not universal settings. The best values depend on image resolution, lighting, document quality, and camera conditions.
-
-## 📸 Expected Output
-
-The project aims to transform:
-
-- Tilted document photographs into straightened documents.
-- Shadowed images into clearer, more readable documents.
-- Noisy images into enhanced black-and-white documents.
-- Blurry images into flagged images for manual review.
-
-## 👥 Team Contributions
-
-### Sourajit Sur
-**Document Detection & Perspective Correction**
-- Developed `cropper.py`.
-- Implemented image loading and preprocessing.
-- Applied Gaussian blur and Canny edge detection.
-- Detected document boundaries using contour analysis.
-- Implemented corner detection and perspective transformation.
-- Added fallback handling when four document corners are not detected.
-
-### Nikunj Agarwal
-**Image Cleaning & Pipeline Integration**
-- Developed `cleaner.py`.
-- Implemented blur detection using Laplacian variance.
-- Worked on shadow removal and adaptive thresholding.
-- Developed `main.py` for batch image processing.
-- Integrated the cropping and cleaning pipeline.
-- Implemented output saving and before-and-after comparisons.
-
-## 🎯 Project Objectives
-
-- Automate document cropping and alignment.
-- Improve document readability under different lighting conditions.
-- Detect and flag blurry document images.
-- Reduce manual image editing efforts.
-- Understand practical applications of computer vision and image processing.
-
-## 🔮 Future Improvements
-
-- Integrate OCR (Optical Character Recognition) to extract document text.
-- Support PDF generation from processed documents.
-- Add automatic document orientation detection.
-- Improve shadow removal for complex lighting conditions.
-- Build a simple web interface for uploading and processing documents.
-- Add support for real-time document scanning using a webcam.
-
-## 📌 Conclusion
-
-This project demonstrates how computer vision techniques can be used to automate document scanning and enhancement. By combining contour detection, perspective transformation, blur detection, and adaptive thresholding, the system aims to produce cleaner and more readable document images with minimal manual effort.
-
+**Sourajit Sur**
+GitHub: [sourajitsur-alt] (https://github.com/sourajitsur-alt)
 ---
+*Built as a practical computer vision project using Python and OpenCV.*
 
-**Developed by:** Sourajit Sur & Nikunj Agarwal
-
-**Technologies:** Python | OpenCV | NumPy
